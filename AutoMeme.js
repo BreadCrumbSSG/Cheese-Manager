@@ -10,7 +10,7 @@ const got = require("fix-esm").require("got");
 // 4. Install packages again by using the command npm install
 // 5. Start the application using npm start
 
-let time = 30000; // Time in ms, 1000 ms = 1 second.
+let time = 300000; // Time in ms, 1000 ms = 1 second.
 
 module.exports = () => {
     setInterval(function autoMeme() {
@@ -25,7 +25,7 @@ module.exports = () => {
             memeEmbed.setURL(`${memeURL}`) // Getting the URL of the meme in the embed
             memeEmbed.setImage(memeImage) // Getting the image in the embed
             memeEmbed.setColor(0x0099FF) // Getting a random embed color
-            memeEmbed.setFooter({ text: 'AutoMeme Bot, posts every ' + (time / 1000) + ' seconds.' })
+            memeEmbed.setFooter({ text: 'AutoMeme Bot, posts every ' + (time / 60000) + ' minutes.' })
             webhookClient.send({
                 embeds: [memeEmbed]
             })
