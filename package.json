@@ -13,7 +13,8 @@
     "discord.js": "^14.15.3",
     "express": "^4.19.2",
     "fix-esm": "^1.0.1",
-    "got": "^10.0.0"
+    "got": "^10.0.0",
+    "urllib": "^4.2.0"
   },
   "devDependencies": {
     "eslint": "^9.6.0"

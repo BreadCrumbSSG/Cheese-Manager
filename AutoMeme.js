@@ -1,4 +1,5 @@
 const discord = require ("discord.js");
+const urllib = require('urllib');
 const { WebhookClient, EmbedBuilder } = require("discord.js"); // This is required for the Webhook Client to work
 const webhookClient = new WebhookClient({ id: '1260386608830742650', token: 'THhbujCQWQmGJoNjvGOIBGQgraacq44V9_5suqEYbm-D9jTAA0eJC135aV_FxETDlhYh' }); // Both ID and token are from your Webhook, so copy the link on to a web browser and search for them.
 
@@ -12,11 +13,21 @@ const got = require("fix-esm").require("got");
 
 let time = 300000; // Time in ms, 1000 ms = 1 second.
 
+// const data = '';
+
+// urllib.request('https://www.reddit.com/r/meme/random/.json', function(err, data) {
+//     if (err) {
+//         throw err;
+//     } else {
+//         return data;
+//     }
+// })
+
 module.exports = () => {
     setInterval(function autoMeme() {
         const memeEmbed = new EmbedBuilder() // creating an embed
-        got('https://www.reddit.com/r/meme/random/.json').then(response => { // getting the lin that have the memes
-            let content = JSON.parse(response.body); // setting the json file that hv the memes
+        got('https://www.reddit.com/r/meme/random/.json').then(response => { // getting the link that have the memes
+            let content = JSON.parse(response.body); // setting the json file that have the memes
             let permalink = content[0].data.children[0].data.permalink; // https://reddit/(this is the permalink) [URL]
             let memeURL = `https://reddit.com${permalink}`; // getting the meme URL
             let memeImage = content[0].data.children[0].data.url; // getting the meme image
