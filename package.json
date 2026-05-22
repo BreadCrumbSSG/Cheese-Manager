@@ -11,7 +11,7 @@
   "description": "",
   "dependencies": {
     "discord.js": "^14.15.3",
-    "express": "^4.22.1",
+    "express": "^4.22.2",
     "fix-esm": "^1.0.1",
     "got": "^10.0.0",
     "urllib": "^4.2.0"
